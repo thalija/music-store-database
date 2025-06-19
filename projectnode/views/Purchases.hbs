@@ -1,0 +1,35 @@
+<h1>Purchases</h1>
+
+{{! READ table }}
+<table>
+    <thead>
+        {{! For the table header row, we print the DB attribute names }}
+        <tr>
+            {{#each purchase.[0]}}
+            <th>
+                {{@key}}
+            </th>
+            {{/each}}
+
+        </tr>
+    </thead>
+
+    <tbody>
+        {{! For each row, print the purchaseId, customerId, employeeId, purchaseDate, creditCardNumb, creditCardExp, costOfSale and purchaseType }}
+        {{#each purchase}}
+        <tr>
+            <td>{{this.purchaseId}}</td>
+            <td>{{this.customerId}}</td>
+            <td>{{this.employeeId}}</td>
+            <td>{{this.purchaseDate}}</td>
+            <td>{{this.creditCardNumb}}</td>
+            <td>{{this.creditCardExp}}</td>
+            <td>{{this.costOfSale}}</td>
+            <td>{{this.purchaseType}}</td>
+
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+
+    

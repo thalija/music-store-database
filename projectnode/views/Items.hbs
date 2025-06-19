@@ -1,0 +1,90 @@
+<h1>Items</h1>
+
+{{! READ table }}
+<table>
+    <thead>
+        {{! For the table header row, we print the DB attribute names }}
+        <tr>
+            {{#each item.[0]}}
+            <th>
+                {{@key}}
+            </th>
+            {{/each}}
+
+        </tr>
+    </thead>
+
+    <tbody>
+        {{! For each row, print the itemId, itemTypeId, itemName and itemPrice }}
+        {{#each item}}
+        <tr>
+            <td>{{this.itemId}}</td>
+            <td>{{this.itemTypeId}}</td>
+            <td>{{this.itemName}}</td>
+            <td>{{this.itemPrice}}</td>
+
+            {{! DELETE form }}
+            <td>
+               <form method="POST" id='delete_item_form' action="/Items/delete" onsubmit="return confirmDelete(this);">
+                <input type='hidden' name='delete_item_id' value='{{this.itemId}}' />
+                <input type='hidden' name='delete_item_name' value='{{this.itemName}}' />
+                <button type="submit">Delete</button>
+                </form>
+            </td>
+            {{! UPDATE form }}
+            <!-- Edit Button -->
+            <td>
+            <button type="button"
+                onclick="loadEditForm('{{this.itemId}}', '{{this.itemTypeId}}', '{{this.itemName}}', '{{this.itemPrice}}')">
+                Edit
+            </button>
+          </td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+
+
+<!-- Delete confirmation function -->
+<script>
+function confirmDelete(form) {
+    const itemName = form.querySelector('input[name="delete_item_name"]').value;
+    return confirm(`Are you sure you want to delete ${itemName}?`);
+}
+</script>
+
+<!-- Edit Section (Initially Hidden) -->
+<div id="editSection" style="display:none; margin-top: 30px; border-top: 1px solid #ccc; padding-top: 20px;">
+  <h2>Edit Item</h2>
+  <form action="/update-item" method="POST">
+    <input type="hidden" name="itemId" id="editItemId">
+
+    <label for="editItemTypeId">Item Type ID:</label>
+    <input type="text" name="itemTypeId" id="editItemTypeId"><br>
+
+    <label for="editItemName">Item Name:</label>
+    <input type="text" name="itemName" id="editItemName"><br>
+
+    <label for="editItemPrice">Item Price:</label>
+    <input type="text" name="itemPrice" id="editItemPrice"><br>
+
+    <button type="submit">Save Changes</button>
+    <button type="button" onclick="hideEditForm()">Cancel</button>
+  </form>
+</div>
+
+<!-- JavaScript for Editing -->
+<script>
+  function loadEditForm(itemId, itemTypeId, itemName, itemPrice) {
+    document.getElementById('editItemId').value = itemId;
+    document.getElementById('editItemTypeId').value = itemTypeId;
+    document.getElementById('editItemName').value = itemName;
+    document.getElementById('editItemPrice').value = itemPrice;
+
+    document.getElementById('editSection').style.display = 'block';
+  }
+
+  function hideEditForm() {
+    document.getElementById('editSection').style.display = 'none';
+  }
+</script>

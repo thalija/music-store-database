@@ -1,0 +1,42 @@
+<h1>Home page</h1>
+<div class="homepageDescription">
+    <p>Developers: Ahmed Thalij and Richard Phan</p>
+    <p>T18 Sound is a retail store that has 200 employees and they sell $5 million annually in musical instruments, audio equipment, accessories, and instructional material. Items for sale are conducted both through a physical storefront and an online e-commerce platform. Employees generate sales and earn commissions based on individual and quarterly sales performance. Purchases, sales forecasting, and performance bonuses are all driven by data from a centralized database system.
+A database-driven website requested by T18 Sound store to record:</p>
+    <p>Employees – retail staff who assist customers and process sales</p>
+    <p>Customers – including prospective customers and those who’ve made purchases</p>
+    <p>Purchases – record of individual transactions</p>
+    <p>PurchaseItems – line items within each purchase and track the item quantity</p>
+    <p>Items – the musical products and accessories for sale</p>
+    <p>ItemTypes — define categories of items sold</p>
+    <p>NOTE: To reset the schema and all sample data, please click the RESET button</p>
+    <button id="resetBtn" type="button">RESET</button>
+</div>
+
+
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('resetBtn').addEventListener('click', async (event) => {
+        event.preventDefault();
+        console.log("this is from home.hbs before confirmation")
+        if (confirm('Are you sure you want to reset the database?')) {
+            try {
+                console.log("this is from home.hbs after confirmation")
+                const response = await fetch('reset-database', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+
+                const result = await response.json();
+                alert(result.message || 'Reset complete.');
+            } catch (error) {
+                alert('Error resetting database.');
+                console.error(error);
+            }
+        }
+    });
+});
+</script>
+
+

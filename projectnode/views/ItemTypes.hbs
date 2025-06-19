@@ -1,0 +1,29 @@
+<h1>ItemTypes</h1>
+
+{{! READ table }}
+<table>
+    <thead>
+        {{! For the table header row, we print the DB attribute names }}
+        <tr>
+            {{#each itemType.[0]}}
+            <th>
+                {{@key}}
+            </th>
+            {{/each}}
+
+        </tr>
+    </thead>
+
+    <tbody>
+        {{! For each row, print the itemTypeId, typeName and typeDescription }}
+        {{#each itemType}}
+        <tr>
+            <td>{{this.itemTypeId}}</td>
+            <td>{{this.typeName}}</td>
+            <td>{{this.typeDescription}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+
+    

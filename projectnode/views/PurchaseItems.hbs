@@ -1,0 +1,113 @@
+<h1>PurchaseItems</h1>
+
+<table>
+  <thead>
+    <tr>
+      {{#each purchaseItem.[0]}}
+      <th>{{@key}}</th>
+      {{/each}}
+      <th>Delete</th>
+      <th>Edit</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {{#each purchaseItem}}
+    <tr>
+      <td>{{this.purchaseItemId}}</td>
+      <td>{{this.purchaseId}}</td>
+      <td>{{this.itemId}}</td>
+      <td>{{this.itemQuantity}}</td>
+      <td>{{this.itemPrice}}</td>
+      <td>{{this.itemTotalPrice}}</td>
+
+      <td>
+        <form method="POST" action="/PurchaseItems/delete" onsubmit="return confirmDelete(this);">
+          <input type="hidden" name="delete_purchaseItem_id" value="{{this.purchaseItemId}}" />
+          <input type="hidden" name="delete_purchaseItem_desc" value="PurchaseItem ID {{this.purchaseItemId}}" />
+          <button type="submit">Delete</button>
+        </form>
+      </td>
+
+      <td>
+        <button type="button" onclick="loadEditForm(
+          '{{this.purchaseItemId}}',
+          '{{this.purchaseId}}',
+          '{{this.itemId}}',
+          '{{this.itemQuantity}}',
+          '{{this.itemPrice}}',
+          '{{this.itemTotalPrice}}'
+          )">Edit</button>
+      </td>
+    </tr>
+    {{/each}}
+  </tbody>
+</table>
+
+<script>
+  function confirmDelete(form) {
+    const desc = form.querySelector('input[name="delete_purchaseItem_desc"]').value;
+    return confirm(`Are you sure you want to delete ${desc}?`);
+  }
+
+  function loadEditForm(purchaseItemId, purchaseId, itemId, itemQuantity, itemPrice, itemTotalPrice) {
+    document.getElementById('editPurchaseItemId').value = purchaseItemId;
+    document.getElementById('editPurchaseId').value = purchaseId;
+    document.getElementById('editItemId').value = itemId;
+    document.getElementById('editItemQuantity').value = itemQuantity;
+    document.getElementById('editItemPrice').value = itemPrice;
+    document.getElementById('editItemTotalPrice').value = itemTotalPrice;
+
+    document.getElementById('editSection').style.display = 'block';
+  }
+
+  function hideEditForm() {
+    document.getElementById('editSection').style.display = 'none';
+  }
+</script>
+
+<!-- Edit Section -->
+<div id="editSection" style="display:none; margin-top: 30px; border-top: 1px solid #ccc; padding-top: 20px;">
+  <h2>Edit Purchase Item</h2>
+  <form action="/PurchaseItems/update" method="POST">
+    <input type="hidden" name="purchaseItemId" id="editPurchaseItemId" />
+
+    <label for="editPurchaseId">Purchase ID:</label>
+    <input type="text" name="purchaseId" id="editPurchaseId" /><br/>
+
+    <label for="editItemId">Item ID:</label>
+    <input type="text" name="itemId" id="editItemId" /><br/>
+
+    <label for="editItemQuantity">Quantity:</label>
+    <input type="number" name="itemQuantity" id="editItemQuantity" /><br/>
+
+    <label for="editItemPrice">Item Price:</label>
+    <input type="text" name="itemPrice" id="editItemPrice" /><br/>
+
+    <label for="editItemTotalPrice">Total Price:</label>
+    <input type="text" name="itemTotalPrice" id="editItemTotalPrice" /><br/>
+
+    <button type="submit">Save Changes</button>
+    <button type="button" onclick="hideEditForm()">Cancel</button>
+  </form>
+</div>
+
+<h2>Create New PurchaseItem</h2>
+<form action="/PurchaseItems/create" method="POST">
+  <label for="createPurchaseId">Purchase ID:</label>
+  <input type="number" id="createPurchaseId" name="purchaseId" required><br/>
+
+  <label for="createItemId">Item ID:</label>
+  <input type="number" id="createItemId" name="itemId" required><br/>
+
+  <label for="createQuantity">Quantity:</label>
+  <input type="number" id="createQuantity" name="itemQuantity" required><br/>
+
+  <label for="createPrice">Price:</label>
+  <input type="number" step="0.01" id="createPrice" name="itemPrice" required><br/>
+
+  <label for="createTotalPrice">Total Price:</label>
+  <input type="number" step="0.01" id="createTotalPrice" name="itemTotalPrice" required><br/>
+
+  <button type="submit">Create PurchaseItem</button>
+</form>

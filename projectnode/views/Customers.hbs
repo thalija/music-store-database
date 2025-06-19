@@ -1,0 +1,124 @@
+<h1>Customers</h1>
+
+{{! READ table }}
+<table>
+    <thead>
+        {{! For the table header row, we print the DB attribute names }}
+        <tr>
+            {{#each customer.[0]}}
+            <th>
+                {{@key}}
+            </th>
+            {{/each}}
+
+        </tr>
+    </thead>
+
+    <tbody>
+        {{! For each row, print the customerId, firstName, lastName, phoneNumber and email }}
+        {{#each customer}}
+        <tr>
+            <td>{{this.customerId}}</td>
+            <td>{{this.firstName}}</td>
+            <td>{{this.lastName}}</td>
+            <td>{{this.phoneNumber}}</td>
+            <td>{{this.email}}</td>
+
+            {{! DELETE form }}  
+            <td>
+                <form method="POST" action="/Customers/delete" onsubmit="return confirmDelete(this);">
+                    <input type="hidden" name="delete_customer_id" value="{{this.customerId}}" />
+                    <input type="hidden" name="delete_customer_name" value="{{this.firstName}} {{this.lastName}}" />
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+
+            {{! UPDATE form }}
+            <td>
+                <button type='button' class='edit-btn' data-id='{{this.customerId}}' data-firstname='{{this.firstName}}' data-lastname='{{this.lastName}}' data-phoneNumber='{{this.phoneNumber}}' data-email='{{this.email}}'>Edit</button>
+            </td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+
+
+<!-- Delete confirmation function -->
+<script>
+function confirmDelete(form) {
+    const customerName = form.querySelector('input[name="delete_customer_name"]').value;
+    return confirm(`Are you sure you want to delete ${customerName}?`);
+}
+</script>
+
+
+{{! CREATE form }}
+<h2>Create a Customer</h2>
+<form class='cuForm' id='create_customer_form' method='POST' action='/Customers/create'>
+    <label for='create_customer_firstName'>First Name: </label>
+    <input type='text' name='create_customer_firstName' id='create_customer_firstName' required />
+
+    <label for='create_customer_lastName'>Last Name: </label>
+    <input type='text' name='create_customer_lastName' id='create_customer_lastName' required />
+
+    <label for='create_customer_phoneNumber'>Phone Number: </label>
+    <input type='text' name='create_customer_phoneNumber' id='create_customer_phoneNumber' required />
+
+    <label for='create_customer_email'>Email: </label>
+    <input type='text' name='create_customer_email' id='create_customer_email' />
+
+    <input type='submit' />
+</form>
+
+<!-- The Edit Form -->
+<div id="editForm" style="display:none;">
+    <h2>Edit Item</h2>
+    <form id="edit_customer_form">
+        <input type="hidden" name="customerId" id="customerId">
+        <label for="firstName">First Name:</label>
+        <input type="text" name="firstName" id="firstName"><br>
+        <label for="lastName">Last Name:</label>
+        <input type="text" name="lastName" id="lastName"><br>
+        <label for="phoneNumber">phoneNumber:</label>
+        <input type="text" name="phoneNumber" id="phoneNumber"><br>
+        <label for="email">email:</label>
+        <input type="text" name="email" id="email"><br>
+        <button type="submit">Save</button>
+        <button type="button" id="closeForm">Cancel</button>
+    </form>
+</div>
+
+<script>
+    // Get the form
+    var editForm = document.getElementById("editForm");
+
+    // Get the button that opens the form
+    var editButtons = document.querySelectorAll(".edit-btn");
+
+    // Get the button that closes the form
+    var closeFormButton = document.getElementById("closeForm");
+
+    // When the user clicks the button, open the form 
+    editButtons.forEach(button => {
+        button.onclick = function() {
+            document.getElementById("customerId").value = this.getAttribute("data-id");
+            document.getElementById("firstName").value = this.getAttribute("data-firstname");
+            document.getElementById("lastName").value = this.getAttribute("data-lastname");
+            document.getElementById("phoneNumber").value = this.getAttribute("data-phoneNumber");
+            document.getElementById("email").value = this.getAttribute("data-email");
+            editForm.style.display = "block";
+        }
+    });
+
+    // When the user clicks on the close button, close the form
+    closeFormButton.onclick = function() {
+        editForm.style.display = "none";
+    }
+
+    // When the user clicks anywhere outside of the form, close it
+    window.onclick = function(event) {
+        if (event.target == editForm) {
+            editForm.style.display = "none";
+        }
+    }
+</script>
