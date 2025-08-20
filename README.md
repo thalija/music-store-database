@@ -17,6 +17,14 @@ npm install
 node app.js
 
 
+## Entity Relationship Diagram
+
+![Entity Relationship Diagram](Entity%20Relationship%20Diagram.png)
+
+
+
 ## Schema
 
 ![Schema](Schema.png)
+
+
