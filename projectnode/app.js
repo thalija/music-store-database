@@ -1,5 +1,3 @@
-// ########################################
-// ########## SETUP
 
 // Express
 const express = require('express');
