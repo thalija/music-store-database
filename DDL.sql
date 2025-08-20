@@ -1,5 +1,3 @@
--- Group 18: Ahmed Thalij & Richard Phan
-
 
 DROP PROCEDURE sp_load_musicdb;
 
