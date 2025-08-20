@@ -9,3 +9,9 @@ Items for sale are conducted both through a physical storefront and an online e-
 **Items** – the musical products and accessories for sale<br>
 **ItemTypes** — define categories of items sold<br>
 **Employees** – retail staff who assist customers and process sales
+
+**Install dependencies:**<br>
+npm install
+
+**Run the service**<br>
+node app.js
