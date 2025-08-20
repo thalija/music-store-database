@@ -15,3 +15,8 @@ npm install
 
 **Run the service**<br>
 node app.js
+
+
+## Schema
+
+![Schema](Schema.png)
