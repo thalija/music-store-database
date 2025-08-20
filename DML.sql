@@ -1,4 +1,3 @@
--- Group 18: Ahmed Thalij & Richard Phan
 -- Data Manipulation Queries
 
 -- ====================
