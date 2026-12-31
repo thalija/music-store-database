@@ -1,16 +1,20 @@
 # Music Store Database
 
-**Overview**<br>
-T18 Sound is a retail store that has 200 employees and they sell $5 million annually in musical instruments, audio equipment, accessories, and instructional material. 
-Items for sale are conducted both through a physical storefront and an online e-commerce platform. Employees generate sales and earn commissions based on individual and quarterly sales performance. Purchases, sales forecasting, and performance bonuses are all driven by data from a centralized database system.
+A web app for managing a music store's customers, employees, items and purchases. I built it for a databases course at Oregon State University.
 
-**A database-driven website requested by T18 Sound store to record:**<br>
-**Customers** – including prospective customers and those who’ve made purchases<br>
-**Purchases** – record of individual transactions<br>
-**PurchaseItems** – line items within each purchase and track the item quantity<br>
-**Items** – the musical products and accessories for sale<br>
-**ItemTypes** — define categories of items sold<br>
-**Employees** – retail staff who assist customers and process sales
+![The Items page with the edit form open](docs/items.png)
+
+T18 Sound is a made-up store that sells instruments and audio equipment in person and online. The app records who bought what, who sold it, and at what price.
+
+Built with MariaDB, Node.js, Express and Handlebars.
+
+## What it does
+
+- Lists customers, employees, items, item types, purchases and purchase items
+- Adds, edits and deletes customers and purchase items
+- Edits and deletes employees and items
+- Changes data through stored procedures in `PL.sql`
+- Resets to the sample data with one button
 
 ## Run it
 
@@ -32,6 +36,26 @@ The app has no login, so it accepts connections only from your own computer. To 
 
 To delete the database and start again, run `docker compose down -v`. Do this after an update that changes a SQL file.
 
+## Test it
+
+With the database running:
+
+```bash
+cd projectnode
+npm test
+```
+
+The tests load the sample data again, so any data you added is removed. GitHub also runs them on every pull request.
+
+## How it fits together
+
+| Path | What it holds |
+|---|---|
+| `DDL.sql` | The tables and sample data, inside the `sp_load_musicdb` procedure |
+| `PL.sql` | Procedures that create, update and delete records |
+| `DML.sql` | Reference queries |
+| `projectnode/` | The web app and its tests |
+
 ## Entity Relationship Diagram
 
 ![Entity Relationship Diagram](Entity%20Relationship%20Diagram.png)
@@ -42,4 +66,4 @@ To delete the database and start again, run `docker compose down -v`. Do this af
 
 ![Schema](Schema.png)
 
-
+The diagram shows an earlier version. `itemPrice` and `itemTotalPrice` in PurchaseItems are now `DECIMAL(10,2)`, so prices keep their cents.

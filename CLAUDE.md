@@ -7,6 +7,7 @@ Express 5, Handlebars, MariaDB with stored procedures. The app is in `projectnod
 
 - Database: `docker compose up -d --wait` in this folder. It loads `DDL.sql`, `PL.sql` and the sample data the first time.
 - App, in `projectnode/`: `cp .env.example .env`, `npm install`, `npm start`, then open http://localhost:5313
+- Tests, in `projectnode/`: `npm test`. They need the database and replace its data with the sample data.
 - After changing a SQL file: `docker compose down -v`, then start the database again
 
 ## Structure
