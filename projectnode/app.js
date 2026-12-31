@@ -6,7 +6,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static('public'));
 
-const PORT = 5313;
+const PORT = Number(process.env.PORT) || 5313;
 
 // The app has no login, so anyone who can open it could wipe the data.
 // The reset button works only when ALLOW_RESET=true is in .env.

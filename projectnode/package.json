@@ -5,13 +5,13 @@
   "main": "app.js",
   "scripts": {
     "start": "node --env-file-if-exists=.env app.js",
-    "dev": "node --watch --env-file-if-exists=.env app.js"
+    "dev": "node --watch --env-file-if-exists=.env app.js",
+    "test": "node --env-file-if-exists=.env --test --test-timeout=30000 --test-force-exit"
   },
   "engines": {
     "node": ">=22.9"
   },
   "dependencies": {
-    "dayjs": "^1.11.13",
     "express": "^5.1.0",
     "express-handlebars": "^8.0.3",
     "mysql2": "^3.14.1"
