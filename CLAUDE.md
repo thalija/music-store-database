@@ -14,13 +14,13 @@ Express 5, Handlebars, MariaDB with stored procedures. The app is in `projectnod
 - `DDL.sql`: creates `sp_load_musicdb`, which rebuilds the tables and sample data
 - `PL.sql`: stored procedures for create, update and delete
 - `DML.sql`: reference queries. The app does not run it.
-- `projectnode/database/`: the connection, and separate copies of some procedures
+- `projectnode/database/`: the database connection
 
 ## Code
 
 - Change data through stored procedures, called with `?` placeholders.
 - Money is `DECIMAL(10,2)` in tables and in procedure parameters.
-- A procedure that turns off autocommit must turn it back on, because connections are reused.
+- Procedures must not leave connection settings changed, because connections are reused.
 - Pass row data to scripts with `data-` attributes, not inside `onclick`.
 - Keep the source citations in the SQL and JavaScript files.
 

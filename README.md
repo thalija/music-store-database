@@ -28,9 +28,9 @@ npm start
 
 Open http://localhost:5313. The database starts with made-up sample data.
 
-The app has no login, so run it only on your own computer.
+The app has no login, so it accepts connections only from your own computer. To hide the RESET button, set `ALLOW_RESET=false` in `projectnode/.env`.
 
-To delete the database and start again, run `docker compose down -v`.
+To delete the database and start again, run `docker compose down -v`. Do this after an update that changes a SQL file.
 
 ## Entity Relationship Diagram
 
