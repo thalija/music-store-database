@@ -10,12 +10,25 @@ Items for sale are conducted both through a physical storefront and an online e-
 **ItemTypes** — define categories of items sold<br>
 **Employees** – retail staff who assist customers and process sales
 
-**Install dependencies:**<br>
+## Run it
+
+You need Docker and Node.js 22.9 or later.
+
+```bash
+git clone https://github.com/thalija/Database-Portfolio.git
+cd Database-Portfolio
+docker compose up -d --wait
+cd projectnode
+cp .env.example .env
 npm install
+npm start
+```
 
-**Run the service**<br>
-node app.js
+Open http://localhost:5313. The database starts with made-up sample data.
 
+The app has no login, so run it only on your own computer.
+
+To delete the database and start again, run `docker compose down -v`.
 
 ## Entity Relationship Diagram
 

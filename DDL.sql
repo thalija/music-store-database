@@ -1,5 +1,5 @@
 
-DROP PROCEDURE sp_load_musicdb;
+DROP PROCEDURE IF EXISTS sp_load_musicdb;
 
 DELIMITER //
 

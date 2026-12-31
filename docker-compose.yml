@@ -1,0 +1,25 @@
+name: t18-sound
+
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+      MARIADB_DATABASE: musicdb
+      MARIADB_USER: music_app
+      MARIADB_PASSWORD: local-dev-only
+    ports:
+      - "127.0.0.1:3308:3306"
+    volumes:
+      - db-data:/var/lib/mysql
+      - ./DDL.sql:/docker-entrypoint-initdb.d/01-DDL.sql:ro
+      - ./PL.sql:/docker-entrypoint-initdb.d/02-PL.sql:ro
+      - ./db/load-sample-data.sql:/docker-entrypoint-initdb.d/03-load-sample-data.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  db-data:
