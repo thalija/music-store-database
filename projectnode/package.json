@@ -1,15 +1,19 @@
 {
+  "name": "music-store-database",
+  "version": "1.0.0",
+  "private": true,
+  "main": "app.js",
   "scripts": {
-    "development": "npx nodemon app.js",
-    "production": "npx forever start app.js",
-    "stop_production": "npx forever stop app.js"
+    "start": "node --env-file-if-exists=.env app.js",
+    "dev": "node --watch --env-file-if-exists=.env app.js",
+    "test": "node --env-file-if-exists=.env --test --test-timeout=30000 --test-force-exit"
+  },
+  "engines": {
+    "node": ">=22.9"
   },
   "dependencies": {
-    "dayjs": "^1.11.13",
     "express": "^5.1.0",
     "express-handlebars": "^8.0.3",
-    "forever": "^4.0.3",
-    "mysql2": "^3.14.1",
-    "nodemon": "^3.1.10"
+    "mysql2": "^3.14.1"
   }
 }

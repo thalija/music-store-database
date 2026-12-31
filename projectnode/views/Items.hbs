@@ -10,7 +10,8 @@
                 {{@key}}
             </th>
             {{/each}}
-
+            <th>Delete</th>
+            <th>Edit</th>
         </tr>
     </thead>
 
@@ -25,7 +26,7 @@
 
             {{! DELETE form }}
             <td>
-               <form method="POST" id='delete_item_form' action="/Items/delete" onsubmit="return confirmDelete(this);">
+               <form method="POST" action="/Items/delete" onsubmit="return confirmDelete(this);">
                 <input type='hidden' name='delete_item_id' value='{{this.itemId}}' />
                 <input type='hidden' name='delete_item_name' value='{{this.itemName}}' />
                 <button type="submit">Delete</button>
@@ -34,8 +35,11 @@
             {{! UPDATE form }}
             <!-- Edit Button -->
             <td>
-            <button type="button"
-                onclick="loadEditForm('{{this.itemId}}', '{{this.itemTypeId}}', '{{this.itemName}}', '{{this.itemPrice}}')">
+            <button type="button" onclick="loadEditForm(this.dataset)"
+                data-item-id="{{this.itemId}}"
+                data-item-type-id="{{this.itemTypeId}}"
+                data-item-name="{{this.itemName}}"
+                data-item-price="{{this.itemPrice}}">
                 Edit
             </button>
           </td>
@@ -56,17 +60,17 @@ function confirmDelete(form) {
 <!-- Edit Section (Initially Hidden) -->
 <div id="editSection" style="display:none; margin-top: 30px; border-top: 1px solid #ccc; padding-top: 20px;">
   <h2>Edit Item</h2>
-  <form action="/update-item" method="POST">
+  <form action="/Items/update" method="POST">
     <input type="hidden" name="itemId" id="editItemId">
 
     <label for="editItemTypeId">Item Type ID:</label>
-    <input type="text" name="itemTypeId" id="editItemTypeId"><br>
+    <input type="number" name="itemTypeId" id="editItemTypeId" min="1" required><br>
 
     <label for="editItemName">Item Name:</label>
-    <input type="text" name="itemName" id="editItemName"><br>
+    <input type="text" name="itemName" id="editItemName" maxlength="35" required><br>
 
     <label for="editItemPrice">Item Price:</label>
-    <input type="text" name="itemPrice" id="editItemPrice"><br>
+    <input type="number" name="itemPrice" id="editItemPrice" min="0" step="0.01" required><br>
 
     <button type="submit">Save Changes</button>
     <button type="button" onclick="hideEditForm()">Cancel</button>
@@ -75,7 +79,7 @@ function confirmDelete(form) {
 
 <!-- JavaScript for Editing -->
 <script>
-  function loadEditForm(itemId, itemTypeId, itemName, itemPrice) {
+  function loadEditForm({ itemId, itemTypeId, itemName, itemPrice }) {
     document.getElementById('editItemId').value = itemId;
     document.getElementById('editItemTypeId').value = itemTypeId;
     document.getElementById('editItemName').value = itemName;

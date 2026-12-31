@@ -10,7 +10,8 @@
                 {{@key}}
             </th>
             {{/each}}
-
+            <th>Delete</th>
+            <th>Edit</th>
         </tr>
     </thead>
 
@@ -56,33 +57,33 @@ function confirmDelete(form) {
 <h2>Create a Customer</h2>
 <form class='cuForm' id='create_customer_form' method='POST' action='/Customers/create'>
     <label for='create_customer_firstName'>First Name: </label>
-    <input type='text' name='create_customer_firstName' id='create_customer_firstName' required />
+    <input type='text' name='create_customer_firstName' id='create_customer_firstName' maxlength='35' required />
 
     <label for='create_customer_lastName'>Last Name: </label>
-    <input type='text' name='create_customer_lastName' id='create_customer_lastName' required />
+    <input type='text' name='create_customer_lastName' id='create_customer_lastName' maxlength='35' required />
 
     <label for='create_customer_phoneNumber'>Phone Number: </label>
-    <input type='text' name='create_customer_phoneNumber' id='create_customer_phoneNumber' required />
+    <input type='text' name='create_customer_phoneNumber' id='create_customer_phoneNumber' maxlength='15' required />
 
     <label for='create_customer_email'>Email: </label>
-    <input type='text' name='create_customer_email' id='create_customer_email' />
+    <input type='text' name='create_customer_email' id='create_customer_email' maxlength='254' />
 
     <input type='submit' />
 </form>
 
 <!-- The Edit Form -->
 <div id="editForm" style="display:none;">
-    <h2>Edit Item</h2>
-    <form id="edit_customer_form">
+    <h2>Edit Customer</h2>
+    <form id="edit_customer_form" method="POST" action="/Customers/update">
         <input type="hidden" name="customerId" id="customerId">
         <label for="firstName">First Name:</label>
-        <input type="text" name="firstName" id="firstName"><br>
+        <input type="text" name="firstName" id="firstName" maxlength="35" required><br>
         <label for="lastName">Last Name:</label>
-        <input type="text" name="lastName" id="lastName"><br>
-        <label for="phoneNumber">phoneNumber:</label>
-        <input type="text" name="phoneNumber" id="phoneNumber"><br>
-        <label for="email">email:</label>
-        <input type="text" name="email" id="email"><br>
+        <input type="text" name="lastName" id="lastName" maxlength="35" required><br>
+        <label for="phoneNumber">Phone Number:</label>
+        <input type="text" name="phoneNumber" id="phoneNumber" maxlength="15" required><br>
+        <label for="email">Email:</label>
+        <input type="text" name="email" id="email" maxlength="254"><br>
         <button type="submit">Save</button>
         <button type="button" id="closeForm">Cancel</button>
     </form>

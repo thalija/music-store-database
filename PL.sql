@@ -73,6 +73,15 @@ BEGIN
 END //
 DELIMITER ;
 
+-- Citation for use of AI Tools:
+-- Date: 05/27/2025
+-- Summary of prompts used in MS Copilot to generate PL/SQL
+-- write a stored procedure for the music schema[music db schema here]called sp_DeleteItem which takes a item ID and deletes an item from the PurchaseItems table and then delete the item from the Items table. Put these queries inside of a transaction and if either query fails rollback. 
+-- If successful return "Item deleted" otherwise return "Error! Item not deleted." Write tests to verify the SP functioned correctly. 
+-- Then I asked to handle the case if the item is not in the PurchaseItems table
+-- Source URL: https://m365.cloud.microsoft/
+-- Changed later: items that were never sold can be deleted, and a missing item raises an error.
+
 -- #############################
 -- DELETE Item
 -- #############################
@@ -82,29 +91,23 @@ DELIMITER //
 
 CREATE PROCEDURE sp_DeleteItem(IN in_itemId INT)
 BEGIN
-    DECLARE item_exists INT DEFAULT 0;
+    DECLARE error_message VARCHAR(255);
 
     DECLARE EXIT HANDLER FOR SQLEXCEPTION
     BEGIN
         ROLLBACK;
-        SELECT 'Error! Item not deleted.' AS result;
+        RESIGNAL;
     END;
 
     START TRANSACTION;
-
-    -- Check if itemId exists in PurchaseItems
-    SELECT COUNT(*) INTO item_exists FROM PurchaseItems WHERE itemId = in_itemId;
-
-    IF item_exists = 0 THEN
-        ROLLBACK;
-        SELECT 'Error! Item not deleted.' AS result;
-    ELSE
-        -- Proceed with deletion
         DELETE FROM PurchaseItems WHERE itemId = in_itemId;
         DELETE FROM Items WHERE itemId = in_itemId;
-        COMMIT;
-        SELECT 'Item deleted' AS result;
-    END IF;
+
+        IF ROW_COUNT() = 0 THEN
+            SET error_message = CONCAT('No matching record found in Items for id: ', in_itemId);
+            SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = error_message;
+        END IF;
+    COMMIT;
 END //
 
 DELIMITER ;
@@ -165,7 +168,7 @@ DELIMITER ;
 DROP PROCEDURE IF EXISTS sp_UpdateItem;
 
 DELIMITER //
-CREATE PROCEDURE sp_UpdateItem(IN p_id INT, IN p_type_id INT, IN p_name VARCHAR(255), IN p_price DECIMAL)
+CREATE PROCEDURE sp_UpdateItem(IN p_id INT, IN p_type_id INT, IN p_name VARCHAR(255), IN p_price DECIMAL(10,2))
 
 BEGIN
     UPDATE Items SET itemTypeId=p_type_id, itemName=p_name, itemPrice = p_price WHERE itemId = p_id; 

@@ -1,14 +1,71 @@
-h1, h2 { margin-left: 16px;}
-table {border-collapse: collapse;margin-left: 32px;}
-th, td {
-    border: 1px solid #ddd;
-    padding: 12px;
-    text-align: center;
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding-bottom: 48px;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height: 1.5;
+    color: #1f2933;
+    background: #f5f6f8;
 }
-th {background-color: #f2f2f2;}
-tr:nth-child(even) {background-color: #f9f9f9;}
-.cuForm { margin-left: 32px;}
-input, select { margin-bottom: 4px;margin-right: 12px;}
-nav {background-color: #cecece;padding: 16px;}
-a {margin-left: 16px;}
-.homepageDescription {margin-left: 32px;}
+
+/* Menu */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 12px 32px;
+    background: #1f3a5f;
+}
+nav a {
+    padding: 6px 12px;
+    border-radius: 6px;
+    color: #fff;
+    text-decoration: none;
+}
+nav a:hover, nav a:focus-visible { background: #35588a; }
+
+/* Page content */
+h1, h2, table, form, #editSection, #editForm, .homepageDescription { margin-left: 32px; margin-right: 32px; }
+h1 { margin-top: 32px; }
+.homepageDescription { max-width: 720px; }
+
+/* Tables */
+table {
+    border-collapse: collapse;
+    background: #fff;
+    border: 1px solid #d9dee5;
+}
+th, td {
+    padding: 10px 16px;
+    text-align: left;
+    border-bottom: 1px solid #e4e8ed;
+}
+th { background: #eaeff5; }
+tbody tr:hover { background: #f7f9fc; }
+td form { margin: 0; }
+
+/* Forms */
+#editSection h2, #editSection form, #editForm h2, #editForm form { margin-left: 0; margin-right: 0; }
+label { display: inline-block; min-width: 120px; margin-top: 8px; }
+input {
+    padding: 7px 10px;
+    margin: 4px 16px 4px 0;
+    font: inherit;
+    border: 1px solid #8d99a8;
+    border-radius: 6px;
+}
+button, input[type=submit] {
+    padding: 7px 14px;
+    margin-top: 8px;
+    font: inherit;
+    color: #fff;
+    background: #1f5fa8;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+}
+td button { margin-top: 0; }
+button:hover, input[type=submit]:hover { background: #17497f; }
+form[action$='/delete'] button, #resetBtn { background: #b3261e; }
+form[action$='/delete'] button:hover, #resetBtn:hover { background: #8a1c16; }

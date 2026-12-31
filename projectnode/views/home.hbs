@@ -8,27 +8,28 @@ A database-driven website requested by T18 Sound store to record:</p>
     <p>PurchaseItems – line items within each purchase and track the item quantity</p>
     <p>Items – the musical products and accessories for sale</p>
     <p>ItemTypes — define categories of items sold</p>
+    {{#if allowReset}}
     <p>NOTE: To reset the schema and all sample data, please click the RESET button</p>
     <button id="resetBtn" type="button">RESET</button>
+    {{/if}}
 </div>
 
 
 
+{{#if allowReset}}
 <script>
 document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('resetBtn').addEventListener('click', async (event) => {
         event.preventDefault();
-        console.log("this is from home.hbs before confirmation")
         if (confirm('Are you sure you want to reset the database?')) {
             try {
-                console.log("this is from home.hbs after confirmation")
                 const response = await fetch('reset-database', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' }
                 });
 
                 const result = await response.json();
-                alert(result.message || 'Reset complete.');
+                alert(result.message || result.error);
             } catch (error) {
                 alert('Error resetting database.');
                 console.error(error);
@@ -37,5 +38,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 </script>
+{{/if}}
 
 

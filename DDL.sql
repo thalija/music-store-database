@@ -1,13 +1,21 @@
 
-DROP PROCEDURE sp_load_musicdb;
+DROP PROCEDURE IF EXISTS sp_load_musicdb;
 
 DELIMITER //
 
 CREATE PROCEDURE sp_load_musicdb()
 BEGIN
-    -- Disable foreign key checks and autocommit
+    -- The app reuses connections, so restore the settings if anything fails
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        ROLLBACK;
+        SET FOREIGN_KEY_CHECKS = 1;
+        RESIGNAL;
+    END;
+
+    -- Disable foreign key checks while the tables are rebuilt
     SET FOREIGN_KEY_CHECKS = 0;
-    SET AUTOCOMMIT = 0;
+
 	-- =============================
 	-- Drop Tables in Reverse Dependency Order
 	-- =============================
@@ -83,8 +91,8 @@ BEGIN
         purchaseId INT NOT NULL,
         itemId INT NOT NULL,
         itemQuantity INT NOT NULL,
-        itemPrice INT NOT NULL,
-        itemTotalPrice INT NOT NULL,
+        itemPrice DECIMAL(10, 2) NOT NULL,
+        itemTotalPrice DECIMAL(10, 2) NOT NULL,
         PRIMARY KEY (purchaseItemId),
         FOREIGN KEY (purchaseId) REFERENCES Purchases(purchaseId)
             ON DELETE CASCADE ON UPDATE CASCADE,
@@ -95,6 +103,8 @@ BEGIN
 	-- =============================
 	-- Insert Initial Data
 	-- =============================
+    START TRANSACTION;
+
     INSERT INTO Customers (firstName, lastName, phoneNumber, email)
     VALUES ('Adam', 'Smith', '206-123-1357', 'adam@example.com'),
            ('Sameer', 'Kin', '206-123-2468', 'sameer@example.com'),
@@ -151,9 +161,9 @@ BEGIN
            ((SELECT purchaseId FROM Purchases WHERE creditCardNumb = '4234932887'),
             (SELECT itemId FROM Items WHERE itemName = 'Snare Drums'), 1, 500, 500);
 
-    -- Re-enable foreign key checks and commit
-    SET FOREIGN_KEY_CHECKS = 1;
+    -- Commit and re-enable foreign key checks
     COMMIT;
+    SET FOREIGN_KEY_CHECKS = 1;
 END //
 
 DELIMITER ;
