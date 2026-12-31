@@ -1,3 +1,5 @@
+# Music Store Database
+
 **Overview**<br>
 T18 Sound is a retail store that has 200 employees and they sell $5 million annually in musical instruments, audio equipment, accessories, and instructional material. 
 Items for sale are conducted both through a physical storefront and an online e-commerce platform. Employees generate sales and earn commissions based on individual and quarterly sales performance. Purchases, sales forecasting, and performance bonuses are all driven by data from a centralized database system.
@@ -15,8 +17,8 @@ Items for sale are conducted both through a physical storefront and an online e-
 You need Docker and Node.js 22.9 or later.
 
 ```bash
-git clone https://github.com/thalija/Database-Portfolio.git
-cd Database-Portfolio
+git clone https://github.com/thalija/music-store-database.git
+cd music-store-database
 docker compose up -d --wait
 cd projectnode
 cp .env.example .env

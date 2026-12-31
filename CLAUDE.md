@@ -1,4 +1,4 @@
-# T18 Sound database
+# Music Store Database
 
 A databases course project: a music store with customers, employees, items and purchases.
 Express 5, Handlebars, MariaDB with stored procedures. The app is in `projectnode/`.

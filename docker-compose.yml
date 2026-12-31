@@ -1,4 +1,4 @@
-name: t18-sound
+name: music-store-database
 
 services:
   db:
